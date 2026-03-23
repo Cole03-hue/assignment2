@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuestXP - Make Chores Fun</title>
+</head>
+<body>
+
+    <div id="container">
+        
+        <header>
+            <div class="logo">QUESTXP</div>
+            <button class="hamburger" id="hamburger-menu">&#9776;</button>
+            <nav>
+                <ul class="nav-links" id="nav-ul">
+                    <li>Features</li>
+                    <li>Testimonials</li>
+                    <li>Price</li>
+                </ul>
+            </nav>
+            <button class="login-btn">Login</button>
+        </header>
+
+        <main>
+            <section id="hero">
+                <div class="hero-text">
+                    <h1>Turns Chores into a QUEST</h1>
+                    <p>QuestXP is a family-focused platform that turns boring household chores into an engaging experience.</p>
+                    <button class="login-btn">Start Free Trial</button>
+                </div>
+                <div class="hero-image"></div>
+            </section>
+
+            <section id="features-wrapper">
+                <h2>Features</h2>
+                <div class="features-cards">
+                    <div class="card">
+                        <img src="feature-1-photo.avif" alt="House" class="card-img">
+                        <h3>Share a Chore List</h3>
+                        <p>Keep the whole family in sync with a shared dashboard. Easily assign tasks.</p>
+                        <button class="login-btn">Learn More</button>
+                    </div>
+                    <div class="card">
+                        <img src="feature-2-photo.avif" alt="Living Room" class="card-img">
+                        <h3>Complete Chores</h3>
+                        <p>Turn daily tasks into a game by logging your progress in real-time.</p>
+                        <button class="login-btn">Learn More</button>
+                    </div>
+                    <div class="card">
+                        <img src="feature-3-photo.avif" alt="Rewards" class="card-img">
+                        <h3>Claim Rewards</h3>
+                        <p>Trade in your hard-earned XP for exciting prizes and treats.</p>
+                        <button class="login-btn">Learn More</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="testimonials">
+                <h2>Testimonials</h2>
+                <div class="test-cards">
+                    <div class="test-card">
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p>"Doesn't get better than this!"</p>
+                        <strong>Jennifer J. Omalley</strong>
+                    </div>
+                    <div class="test-card">
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p>"My house has never been so clean."</p>
+                        <strong>Christian T. Jackson</strong>
+                    </div>
+                    <div class="test-card">
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p>"The kids love it, as do we haha"</p>
+                        <strong>Connie L. Raymond</strong>
+                    </div>
+                </div>
+                <button class="login-btn">Read More</button>
+            </section>
+
+            <section id="pricing">
+                <div class="pricing-text">
+                    <h2>Pick your package</h2>
+                    <p>Select from our flexible family plans below.</p>
+                    <button class="login-btn">Contact us</button>
+                </div>
+                
+                <div class="pricing-cards" id="pricing-output">
+                    <p style="color: white;">Loading subscription options...</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <span>Features</span>
+            <span>Testimonials</span>
+            <span>Pricing</span>
+        </footer>
+
+    </div>
+
+    <style>
+        
+        :root {
+            --blue: #92e1d2; 
+            --off-white: #f4f5f0;
+            --dark-blue: #0a2540;
+            --text-dark: #111;
+            --main-radius: 20px;
+            --font-main: Arial, Helvetica, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--off-white);
+            color: var(--text-dark);
+
+            margin-top: 0px;
+            margin-bottom: 0px;
+            margin-left: 0px;
+            margin-right: 0px;
+        }
+
+        #container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-areas: 
+                "header header header"
+                "main main main"
+                "footer footer footer";
+            gap: 30px; 
+            
+            padding-top: 20px;
+            padding-bottom: 20px;
+            padding-left: 100px;
+            padding-right: 100px; 
+        }
+        
+        /* Changed selector from nav to header */
+        header {
+            grid-area: header;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; 
+            background-color: white;
+            
+            padding-top: 15px;
+            padding-bottom: 15px;
+            padding-left: 30px;
+            padding-right: 30px;
+            
+            border-radius: 50px;
+            box-shadow: 2px 2px 5px lightgray; 
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links li {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .nav-links li:hover {
+            color: var(--blue);
+        }
+
+        .login-btn {
+            background-color: var(--blue);
+            border: none;
+            
+            padding-top: 10px;
+            padding-bottom: 10px;
+            padding-left: 25px;
+            padding-right: 25px;
+            
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        main {
+            grid-area: main;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        #hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            
+            padding-top: 20px;
+            padding-bottom: 20px;
+            padding-left: 0px;
+            padding-right: 0px;
+        }
+
+        .hero-text {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .hero-text h1 {
+            font-size: 60px;
+            line-height: 1.1;
+        }
+
+        .hero-text p {
+            font-size: 20px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .hero-image {
+            flex: 1;
+            background-color: #ddd; 
+            border-radius: var(--main-radius);
+            height: 500px;
+            background-image: url('landing-page-photo.avif');
+            background-size: cover;
+            background-position: center;
+        }
+
+        #features-wrapper {
+            background-color: var(--blue);
+            border-radius: var(--main-radius);
+            
+            padding-top: 50px;
+            padding-bottom: 50px;
+            padding-left: 20px;
+            padding-right: 20px;
+            
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        #features-wrapper h2 {
+            font-size: 48px;
+        }
+
+        .features-cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            width: 100%; 
+        }
+
+        .card {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: var(--off-white);
+            border-radius: var(--main-radius);
+            padding: 20px;
+            text-align: center;
+            gap: 15px;
+        }
+
+        .card-img {
+            width: 100%; 
+            height: 200px;
+            background-color: #ccc;
+            border-radius: 15px;
+            object-fit: cover;
+        }
+
+        #testimonials {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            
+            padding-top: 50px;
+            padding-bottom: 50px;
+            padding-left: 20px;
+            padding-right: 20px;
+            
+            gap: 40px;
+        }
+        
+        #testimonials h2 {
+            font-size: 48px;
+        }
+
+        .test-cards {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            width: 100%; 
+        }
+
+        .test-card {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 15px;
+        }
+
+        .stars { color: #85d58d; font-size: 24px; }
+
+        #pricing {
+            background-color: var(--dark-blue);
+            color: white;
+            border-radius: var(--main-radius);
+            
+            padding-top: 60px;
+            padding-bottom: 60px;
+            padding-left: 40px;
+            padding-right: 40px;
+            
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .pricing-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 20px;
+        }
+
+        .pricing-text h2 {
+            font-size: 48px;
+        }
+
+        .pricing-cards {
+            display: flex;
+            flex-wrap: wrap; 
+            justify-content: center;
+            gap: 30px;
+            width: 100%; 
+        }
+
+        .price-card {
+            width: 250px; 
+            flex-grow: 1; 
+            background-color: var(--off-white);
+            color: var(--text-dark);
+            border-radius: var(--main-radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 2px 5px black;
+        }
+
+        .price-header {
+            background-color: var(--blue);
+            padding: 25px;
+            text-align: left;
+        }
+
+        .price-header h3 { font-size: 24px; margin-bottom: 5px; }
+
+        .price-body {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1; 
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        footer {
+            grid-area: footer;
+            background-color: var(--blue);
+            border-radius: var(--main-radius);
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            font-weight: bold;
+        }
+
+        @media only screen and (max-width: 800px) {
+            
+            #container {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            .hamburger { display: block; }
+
+            .nav-links {
+                display: none; 
+                flex-direction: column;
+                width: 100%; 
+                text-align: center;
+                padding-top: 20px;
+            }
+
+            .nav-links.active { display: flex; }
+            .login-btn { display: none; } 
+
+            #hero {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .hero-text { align-items: center; }
+
+            .features-cards, .test-cards {
+                flex-direction: column;
+            }
+
+            #pricing { 
+                padding-top: 40px; 
+                padding-bottom: 40px; 
+                padding-left: 20px; 
+                padding-right: 20px; 
+            }
+            
+            .price-card { width: auto; } 
+        }
+    </style>
+
+    <script>
+        const hamburgerBtn = document.getElementById('hamburger-menu');
+        const navUl = document.getElementById('nav-ul');
+
+        hamburgerBtn.addEventListener('click', () => {
+            navUl.classList.toggle('active');
+        });
+
+        async function getSubscriptions() {
+            try {
+                const response = await fetch("/api");
+                const data = await response.json();
+                
+                const container = document.getElementById('pricing-output');
+                container.innerHTML = ""; 
+                
+                for (let sub of data.subscriptions) {
+                    const singleSub = document.createElement('div');
+                    
+                    singleSub.classList.add('price-card');
+
+                    singleSub.innerHTML = `
+                        <div class="price-header">
+                            <h3>${sub.name}</h3>
+                            <strong>${sub.price}</strong>
+                        </div>
+                        <div class="price-body">
+                            <p><strong>Features:</strong> ${sub.features}</p>
+                            <button class="login-btn" style="width: 100%;">Select Plan</button>
+                        </div>
+                    `;
+
+                    container.appendChild(singleSub);
+                }
+            } catch (error) {
+                console.log("Error: Something is WRONG");
+            }
+        }
+        
+        getSubscriptions();
+    </script>
+</body>
+</html>
